@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIP Casino Jukebox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              luxury: {
+                black: 'var(--bg-app)', // Semantic Background
+                panel: 'var(--bg-panel)', // Semantic Panel
+                gold: 'var(--color-accent)', // Primary Accent (Gold or Cyan)
+                goldDim: 'var(--color-accent-dim)',
+                goldLight: 'var(--color-accent-light)',
+                red: 'var(--color-action)', // Primary Action (Red or Blue)
+                redDark: 'var(--color-action-dark)',
+                text: 'var(--text-main)',
+                textDim: 'var(--text-dim)',
+              }
+            },
+            fontFamily: {
+              display: ['var(--font-heading)', 'serif'], // Dynamic Font
+              sans: ['var(--font-body)', 'sans-serif'],
+              mono: ['monospace'], // Keep mono for VFD
+            },
+            borderRadius: {
+              'theme': 'var(--radius-panel)', // Dynamic Radius
+              'theme-sm': 'var(--radius-sm)',
+              'theme-btn': 'var(--radius-btn)',
+            },
+            borderWidth: {
+              'theme': 'var(--border-width)',
+            },
+            boxShadow: {
+              'theme': 'var(--shadow-theme)',
+            },
+            backgroundImage: {
+              'theme-gradient': 'var(--bg-gradient)',
+            },
+            animation: {
+              'spin-slow': 'spin 12s linear infinite',
+              'spin-slower': 'spin 20s linear infinite',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'glow': 'glow 3s ease-in-out infinite alternate',
+              'shimmer': 'shimmer 2s linear infinite',
+              'float-3d': 'float3d 10s ease-in-out infinite',
+            },
+            keyframes: {
+              glow: {
+                '0%': { boxShadow: '0 0 10px var(--color-accent), 0 0 20px var(--color-accent)' },
+                '100%': { boxShadow: '0 0 20px var(--color-accent), 0 0 30px var(--color-accent-light)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-1000px 0' },
+                '100%': { backgroundPosition: '1000px 0' },
+              },
+              float3d: {
+                '0%, 100%': { transform: 'translateY(0) rotateY(0deg) rotateX(0deg)' },
+                '25%': { transform: 'translateY(-20px) rotateY(20deg) rotateX(10deg)' },
+                '50%': { transform: 'translateY(0) rotateY(0deg) rotateX(0deg)' },
+                '75%': { transform: 'translateY(20px) rotateY(-20deg) rotateX(-10deg)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        /* =========================================
+           THEME 1: LAS VEGAS LUXURY (Default)
+           Rounded, Glass, Gold, Serif, Glow
+           ========================================= */
+        --bg-app: #050505;
+        --bg-panel: rgba(20, 20, 20, 0.6);
+        --bg-gradient: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        
+        --color-accent: #D4AF37;       /* Gold */
+        --color-accent-dim: #8A7120;
+        --color-accent-light: #F3E5AB;
+        --color-accent-rgb: 212, 175, 55;
+        
+        --color-action: #4A0404;       /* Ruby Red */
+        --color-action-dark: #2b0202;
+        
+        --text-main: #F3E5AB;
+        --text-dim: #9ca3af;
+        
+        --font-heading: "Cinzel";
+        --font-body: "Montserrat";
+        
+        --radius-panel: 1.5rem;       /* Rounded Corners */
+        --radius-sm: 0.75rem;
+        --radius-btn: 9999px;         /* Pill Buttons */
+        
+        --border-width: 1px;
+        --border-color: rgba(212, 175, 55, 0.3);
+        
+        --shadow-theme: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+        --backdrop-blur: 12px;
+        
+        --vibe-opacity: 0.5; /* For decoration */
+      }
+
+      .theme-sapphire {
+        /* =========================================
+           THEME 2: MONTE CARLO TECH (Sapphire)
+           Sharp, Solid, Cyan, Sans/Tech, HUD
+           ========================================= */
+        --bg-app: #020408;
+        --bg-panel: rgba(8, 15, 30, 0.95); /* More solid, technical */
+        --bg-gradient: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+        
+        --color-accent: #06b6d4;       /* Cyan/Electric Blue */
+        --color-accent-dim: #0e7490;
+        --color-accent-light: #cffafe;
+        --color-accent-rgb: 6, 182, 212;
+        
+        --color-action: #1e3a8a;       /* Deep Tech Blue */
+        --color-action-dark: #172554;
+        
+        --text-main: #e2e8f0;          /* Cool White */
+        --text-dim: #64748b;
+        
+        --font-heading: "Rajdhani";    /* Tech Font */
+        --font-body: "Montserrat";     /* Keep body legible */
+        
+        --radius-panel: 2px;           /* Sharp/Chamfered look */
+        --radius-sm: 1px;
+        --radius-btn: 2px;             /* Rectangular Buttons */
+        
+        --border-width: 2px;           /* Thicker tech borders */
+        --border-color: rgba(6, 182, 212, 0.5);
+        
+        --shadow-theme: 4px 4px 0px 0px rgba(6, 182, 212, 0.2); /* Hard offset shadow */
+        --backdrop-blur: 0px;          /* No blur, clean lines */
+        
+        --vibe-opacity: 0.2;
+      }
+
+      body {
+        background-color: var(--bg-app);
+        color: var(--text-main);
+        font-family: var(--font-body), sans-serif;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        background-image: var(--bg-gradient);
+        background-attachment: fixed;
+      }
+
+      /* PANEL SYSTEM */
+      .glass-panel {
+        background: var(--bg-panel);
+        backdrop-filter: blur(var(--backdrop-blur));
+        -webkit-backdrop-filter: blur(var(--backdrop-blur));
+        border: var(--border-width) solid var(--border-color);
+        border-radius: var(--radius-panel);
+        box-shadow: var(--shadow-theme);
+        transition: all 0.5s ease;
+      }
+
+      /* TEXT GRADIENT ADAPTER */
+      .gold-text-gradient {
+        background: linear-gradient(to bottom, var(--color-accent-light), var(--color-accent), var(--color-accent-dim));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: all 0.5s ease;
+        text-transform: uppercase; /* Force uppercase for tech look too */
+      }
+
+      /* GLOWS */
+      .neon-glow {
+        box-shadow: 0 0 10px var(--color-accent);
+        transition: box-shadow 0.5s ease;
+      }
+      .drop-shadow-glow {
+        filter: drop-shadow(0 0 5px rgba(var(--color-accent-rgb), 0.6));
+        transition: filter 0.5s ease;
+      }
+
+      /* SCROLLBAR */
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      .perspective-container { perspective: 1000px; }
+
+      /* GRID OVERLAY FOR SAPPHIRE THEME ONLY */
+      .theme-sapphire .bg-grid-overlay {
+        background-image: 
+          linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
